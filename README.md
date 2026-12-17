@@ -1,76 +1,76 @@
-# GlowBound
-
-**GlowBound** is a neon arcade survival browser game built with **Next.js, TypeScript, and HTML5 Canvas**. Steer a glowing orb through hazards, collect energy gems, chain combos, and chase a higher score in **Classic** and **Daily** challenge modes.
+﻿# GlowBound — Neon Arcade Survival Game
 
 [![CI](https://github.com/Sohail-AI-Architect/GlowBound/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/GlowBound/actions/workflows/ci.yml)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-glow--bound.vercel.app-000000?logo=vercel&logoColor=white)](https://glow-bound.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://glow-bound.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-**Play now:** https://glow-bound.vercel.app
+**GlowBound** is a free neon arcade survival game built with Next.js, TypeScript, and HTML5 Canvas. Steer a glowing orb, dodge hazards, collect energy gems, and chain combos for a higher score — no download, no sign-up.
+
+**Live demo:** https://glow-bound.vercel.app
+
+## What It Solves
+
+**Problem:** Most small browser-game demos feel unfinished (weak UX, no polish, no mobile/supporting pages, no quality checks).
+
+**Solution:** GlowBound delivers a complete playable product experience: responsive gameplay UI, polished pages, theme support, SEO metadata, tests, and CI — packaged as a portfolio-ready client/demo project.
 
 ## Screenshots
 
-| Home Menu | Gameplay | Game Over |
+| Home (Dark) | Gameplay (Dark) | Gameplay (Light) |
 |---|---|---|
-| ![GlowBound home menu](docs/screenshots/home-menu.png) | ![GlowBound gameplay](docs/screenshots/gameplay.png) | ![GlowBound game over screen](docs/screenshots/game-over.png) |
+| ![Home](docs/screenshots/home.png) | ![Gameplay](docs/screenshots/gameplay.png) | ![Gameplay light](docs/screenshots/gameplay-light.png) |
 
-## Gameplay / Features
+## Key Features
 
-- **Classic mode:** endless survival with personal best tracking.
-- **Daily challenge:** UTC-seeded daily run (same challenge for the day).
-- **Responsive controls:** mouse pointer steering, touch drag, keyboard (Arrow keys / WASD).
-- **Core mechanics:** survival scoring, energy gems, combo window, multiplier growth (up to 8x), levels, hearts/HP.
-- **Polished game systems:** pause/resume, mute toggle, reduced-motion support, tab-visibility pause, local progress storage, shareable score flow.
-- **Production-ready web app:** SEO pages (How to Play, About, Contact, Privacy, Terms), OG image, sitemap/robots, structured data.
+- **Playable canvas arcade loop:** movement, hazards, gems, combos, pause/resume/game-over states.
+- **Classic + Daily mode:** daily seeded challenge with local best tracking.
+- **Dark/Light theme toggle:** system preference + `localStorage` persistence.
+- **Responsive UI polish:** mobile-friendly nav/layout, clear controls/overlays, smooth micro-interactions.
+- **Accessibility-minded UX:** keyboard controls, focus styles, reduced-motion support.
+- **SEO-ready:** metadata, OpenGraph/Twitter image, sitemap/robots, structured data.
+- **Quality checks:** ESLint, TypeScript, unit tests, CI workflow.
 
-## Controls & Scoring
+## Architecture
 
-| Input | Action |
-|---|---|
-| Mouse / Touch / Arrow keys / WASD | Steer the orb |
-| Space / Enter | Start / confirm |
-| P / Escape | Pause / resume |
-| M | Mute / unmute |
-
-**Scoring (high level):**
-- Survive to earn time-based points (multiplier applied).
-- Collect gems for bonus points and combo progress.
-- Every 4 gems increases multiplier (up to 8x).
-- Taking a hit resets multiplier; keep the combo window alive.
+```mermaid
+flowchart LR
+  U[Player Browser] --> UI[Next.js App Router UI]
+  UI --> GAME[GlowBoundGame Client Component]
+  GAME --> ENGINE[Game Engine (Canvas/State)]
+  GAME --> AUDIO[Sound Engine]
+  GAME --> STORE[Local Progress Storage]
+  UI --> SEO[Metadata / OG / Sitemap / Robots]
+  ENGINE --> RENDER[HTML5 Canvas Render Loop]
+```
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript
-- **UI:** React 19 + Tailwind CSS
-- **Game engine:** HTML5 Canvas (custom engine/renderer)
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS
+- **Game:** HTML5 Canvas + custom engine logic
 - **Testing:** Node test runner (`node --test`)
-- **Deployment:** Vercel
+- **CI:** GitHub Actions
 
-## Local Setup
+## Quick Start
 
 ```bash
-git clone https://github.com/Sohail-AI-Architect/GlowBound.git
-cd GlowBound
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open `http://localhost:3000`.
 
-## Environment
+## Environment Variables
 
-Copy `.env.example` to `.env.local` if you want to set a canonical production URL:
+See `.env.example` (optional/public site config):
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+- `NEXT_PUBLIC_SITE_URL` (optional) — canonical production URL for metadata/sitemap
 
-If unset, local fallback is used and canonical/indexing behavior is handled safely by the app configuration.
+> No secrets are required for local gameplay.
 
-## Verified Checks
+## Verification
 
 ```bash
 npm run lint
@@ -79,8 +79,12 @@ npm run test
 npm run build
 ```
 
-CI (GitHub Actions, Node 22) runs the same checks on push/PR.
+## Security / Privacy Notes
+
+- No account/auth required.
+- Scores/progress are stored locally in the browser (no backend database).
+- No secret keys committed; env template provided.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](./LICENSE).

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { GameCanvas } from './GameCanvas';
@@ -82,6 +82,7 @@ function getDateKeyOnServer(): string {
   return '';
 }
 
+/** Main GlowBound game shell: manages engine lifecycle, audio, persistence, and overlay UI. */
 export function GlowBoundGame() {
   const [engine, setEngine] = useState<GlowBoundEngine>(() => createEngine('classic'));
   const [snapshot, setSnapshot] = useState<GameSnapshot>(EMPTY_SNAPSHOT);
@@ -337,3 +338,4 @@ export function GlowBoundGame() {
     </section>
   );
 }
+
