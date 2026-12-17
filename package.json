@@ -9,12 +9,12 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/engine.test.ts tests/storage.test.ts tests/utils.test.ts",
+    "test": "node --test --experimental-strip-types tests/engine.test.ts tests/storage.test.ts tests/utils.test.ts",
     "check": "npm run typecheck && npm run lint && npm run test",
     "smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -24,12 +24,13 @@
     "@types/react-dom": "19.3.0",
     "autoprefixer": "10.6.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.3",
     "postcss": "8.5.32",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=20.9.0"
-  }
+  },
+  "license": "MIT"
 }

@@ -36,3 +36,6 @@ yarn-error.log*
 *.tsbuildinfo
 
 .vercel
+
+# Local tool artifacts
+AGENTS.md
