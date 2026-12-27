@@ -1,4 +1,4 @@
-﻿# GlowBound — Neon Arcade Survival Game
+# GlowBound — Neon Arcade Survival Game
 
 [![CI](https://github.com/Sohail-AI-Architect/GlowBound/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/GlowBound/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://glow-bound.vercel.app)
@@ -9,6 +9,12 @@
 **GlowBound** is a free neon arcade survival game built with Next.js, TypeScript, and HTML5 Canvas. Steer a glowing orb, dodge hazards, collect energy gems, and chain combos for a higher score — no download, no sign-up.
 
 **Live demo:** https://glow-bound.vercel.app
+
+## Try the demo
+
+Start a round, steer around hazards and compare the controls on desktop and mobile. The architecture section separates game state and drawing from the surrounding interface.
+
+[Open the demo](https://glow-bound.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/GlowBound/actions)
 
 ## What It Solves
 
@@ -52,6 +58,17 @@ flowchart LR
 - **Game:** HTML5 Canvas + custom engine logic
 - **Testing:** Node test runner (`node --test`)
 - **CI:** GitHub Actions
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `NEXT_PUBLIC_SITE_URL` | |
+
+</details>
 
 ## Quick Start
 
